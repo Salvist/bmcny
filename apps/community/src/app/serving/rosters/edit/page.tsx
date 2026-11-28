@@ -28,7 +28,14 @@ function EditRoster() {
   }
   const key = rosterKey(department, gathering);
   const saved = demo.scheduling.drafts[key] ?? rosters[key];
-  const roster = { department, gathering, duties: saved?.duties ?? [] };
+  const roster = saved ? { ...saved, gathering } : {
+    department,
+    gathering,
+    meetingTime: Math.max(0, gathering.minutes - 15),
+    finishTime: Math.min(1439, gathering.minutes + 60),
+    crewNote: "",
+    duties: [],
+  };
   return (
     <section className="serving-section">
       <Link className="text-btn" href={back}>Back to rosters</Link>

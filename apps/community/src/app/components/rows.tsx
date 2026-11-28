@@ -27,7 +27,7 @@ export function Rows({
             <strong>{i.title}</strong>
             <span className="meta">
               {dateLabel(i.date, { weekday: "short" })} ·{" "}
-              {i.arrival !== undefined ? "Arrive at " : ""}
+              {i.arrival !== undefined ? "Crew meeting at " : ""}
               {time(i.arrival ?? i.minutes)} · {i.gatheringTitle ? i.gatheringTitle + " at " + time(i.minutes) + " ET" : i.place}
               {i.kind === "Event" && (i.rsvp ? " · RSVP" : " · Drop in")}
             </span>

@@ -192,51 +192,51 @@ export default function CommunityApp({ children }: { children: ReactNode }) {
       data, demo, provider, rosters, gatherings, personalShifts, scheduleItems,
       day, setDay, signIn, change, preview, setItem,
     }}>
-    <div className="app">
-      <aside className="rail">
-        <Link className="brand" href="/">
-          <span className="brandmark">
-            <Icon name="week" size={25} />
-          </span>
-          <span>
-            BMCNY<small>Community</small>
-          </span>
-        </Link>
-        {navigation()}
-        <div className="rail-bottom">
-          <small>
-            Bethany Miracle Center
-            <br />
-            New York
-          </small>
-        </div>
-      </aside>
-      <main className="content">
-        <header className="masthead">
-          <span>
-            <button
-              className="navigation-trigger"
-              aria-label="Open navigation"
-              aria-haspopup="dialog"
-              aria-expanded={navigationOpen}
-              onClick={event => {
-                event.currentTarget.focus();
-                setNavigationOpen(true);
-              }}
-            >
-              <Icon name="menu" size={24} />
-            </button>
-            <img className="masthead-logo" src="/logo-mark.png" alt="" />
-            <h1>{pageTitle}</h1>
-          </span>
-          <span className="local">
-            <i /> New York, NY
-          </span>
-          <Link className="masthead-profile" href="/profile" aria-label="Profile" aria-current={profileCurrent}>
-            <Icon name="person" size={24} />
+      <div className="app">
+        <aside className="rail">
+          <Link className="brand" href="/">
+            <span className="brandmark">
+              <Icon name="week" size={25} />
+            </span>
+            <span>
+              BMCNY<small>Community</small>
+            </span>
           </Link>
-        </header>
-        {children}
+          {navigation()}
+          <div className="rail-bottom">
+            <small>
+              Bethany Miracle Center
+              <br />
+              New York
+            </small>
+          </div>
+        </aside>
+        <main className="content">
+          <header className="masthead">
+            <span>
+              <button
+                className="navigation-trigger"
+                aria-label="Open navigation"
+                aria-haspopup="dialog"
+                aria-expanded={navigationOpen}
+                onClick={event => {
+                  event.currentTarget.focus();
+                  setNavigationOpen(true);
+                }}
+              >
+                <Icon name="menu" size={24} />
+              </button>
+              <img className="masthead-logo" src="/logo-mark.png" alt="" />
+              <h1>{pageTitle}</h1>
+            </span>
+            <span className="local">
+              <i /> New York, NY
+            </span>
+            <Link className="masthead-profile" href="/profile" aria-label="Profile" aria-current={profileCurrent}>
+              <Icon name="person" size={24} />
+            </Link>
+          </header>
+          {children}
         </main>
         {navigationOpen && (
           <Dialog className="navigation-drawer" title="Main navigation" onClose={() => setNavigationOpen(false)}>

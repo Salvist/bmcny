@@ -43,15 +43,34 @@ test("draft replacement stays private until publication and clears the prior res
   demo = switchMember(demo, "jo", true);
   const draft = structuredClone(rosters[music.rosterId]);
   draft.duties[0].member = "sam";
+  draft.crewNote = "Meet on stage.\nBring your music.";
   demo.scheduling.drafts[music.rosterId] = draft;
   demo = reload(demo);
   assert.equal(published(demo)[music.rosterId].duties[0].member, "alex");
+  assert.equal(assignments(published(demo), "maya").find(s => s.rosterId === music.rosterId).text, music.text);
   assert.equal(demo.shifts[music.id], "Coverage requested");
   demo = reload(publish(demo, draft, published(demo), false));
   assert.equal(demo.scheduling.drafts[music.rosterId], undefined);
   assert.equal(demo.shifts[music.id], undefined);
   assert.ok(!assignments(published(demo), "alex").some(s => s.id === music.id));
-  assert.ok(assignments(published(demo), "sam").some(s => s.id === music.id));
+  for (const member of ["sam", "maya"]) {
+    const shift = assignments(published(demo), member).find(s => s.rosterId === music.rosterId);
+    assert.deepEqual([shift.arrival, shift.finish, shift.text], [draft.meetingTime, draft.finishTime, draft.crewNote]);
+  }
+});
+
+test("crew note edits preserve responses and changes to either crew time clear them", () => {
+  const demo = emptyDemo();
+  const rosters = published(demo);
+  const roster = Object.values(rosters).find(r => r.department === "PAW and AVL");
+  const [first, second] = roster.duties;
+  demo.shifts[first.id] = "Confirmed";
+  demo.shifts[second.id] = "Coverage requested";
+  assert.deepEqual(publish(demo, { ...roster, crewNote: "New note" }, rosters, false).shifts, demo.shifts);
+  for (const field of ["meetingTime", "finishTime"]) {
+    const updated = publish(demo, { ...roster, [field]: roster[field] + 1 }, rosters, false);
+    assert.deepEqual(updated.shifts, {});
+  }
 });
 
 test("overlaps use full serving intervals and availability follows the volunteer", () => {
@@ -60,9 +79,9 @@ test("overlaps use full serving intervals and availability follows the volunteer
   const [zoom, music] = assignments(rosters, "alex");
   const draft = structuredClone(rosters[zoom.rosterId]);
   assert.deepEqual(warnings(draft, rosters, demo), []);
-  draft.duties[0].finish = music.arrival;
+  draft.finishTime = music.arrival;
   assert.deepEqual(warnings(draft, rosters, demo), []);
-  draft.duties[0].finish++;
+  draft.finishTime++;
   demo.unavailable = [music.date];
   demo = switchMember(demo, "jo", true);
   assert.deepEqual(demo.unavailable, []);
@@ -70,7 +89,7 @@ test("overlaps use full serving intervals and availability follows the volunteer
   assert.ok(alerts.some(s => s.includes("Keyboard") && s.includes("5:15 PM")));
   assert.ok(alerts.some(s => s.includes("unavailable")));
   assert.equal(publish(demo, draft, rosters, false), demo);
-  assert.equal(published(publish(demo, draft, rosters, true))[zoom.rosterId].duties[0].finish, 1036);
+  assert.equal(published(publish(demo, draft, rosters, true))[zoom.rosterId].finishTime, 1036);
 });
 
 test("member data survives a reload and preview persona changes", () => {
@@ -130,19 +149,28 @@ test("saved rosters retain duties and upcoming event choices after reload", () =
   const demo = emptyDemo();
   const sunday = data.worship;
   const sundayKey = rosterKey("PAW and AVL", sunday);
-  const duties = published(demo)[sundayKey].duties.slice(0, 1);
+  const sundayRoster = published(demo)[sundayKey];
+  const duties = sundayRoster.duties.slice(0, 1);
   demo.scheduling.published[sundayKey] = {
-    department: "PAW and AVL", gathering: { ...sunday, title: "Sunday Worship" }, duties,
+    ...sundayRoster, gathering: { ...sunday, title: "Sunday Worship" }, duties,
   };
   const event = data.events.find(g => g.title === "Community Lunch");
   const eventKey = rosterKey("Content", event);
-  demo.scheduling.drafts[eventKey] = { department: "Content", gathering: event, duties: [] };
+  demo.scheduling.drafts[eventKey] = {
+    department: "Content", gathering: event, meetingTime: 705, finishTime: 780, crewNote: "", duties: [],
+  };
+  const legacyEvent = data.events.find(g => g.title === "Newcomers’ Welcome");
+  const legacyKey = rosterKey("Content", legacyEvent);
+  demo.scheduling.published[legacyKey] = { department: "Content", gathering: legacyEvent, duties: [] };
+  demo.scheduling.drafts[legacyKey] = demo.scheduling.published[legacyKey];
   const restored = reload(demo);
   const { rosters, gatherings } = scheduleData(data, restored.scheduling);
   assert.deepEqual(rosters[sundayKey].duties, duties);
   assert.equal(gatherings.find(g => g.id === sunday.id).title, "Sunday Service On-site");
   assert.deepEqual(gatherings.filter(g => g.kind === "Event"), [event]);
   assert.ok(restored.scheduling.drafts[eventKey]);
+  assert.equal(restored.scheduling.published[legacyKey], undefined);
+  assert.equal(restored.scheduling.drafts[legacyKey], undefined);
 });
 
 test("Sunday service times follow New York local time across daylight saving", () => {

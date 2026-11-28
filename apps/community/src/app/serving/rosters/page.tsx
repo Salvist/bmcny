@@ -1,10 +1,11 @@
 "use client";
 
 import { Suspense, useEffect } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { BulletinLoading, useCommunity } from "@/app/components/community-app";
 import { dateLabel, type Gathering } from "@/app/model/bulletin";
-import { RosterCalendar } from "../components/roster-calendar";
+import { MonthCalendar } from "../components/month-calendar";
 import { DepartmentPicker, useDepartment } from "../components/department-picker";
 import { RosterOverview } from "../components/roster-overview";
 import { ServingShell } from "../components/serving-shell";
@@ -45,7 +46,11 @@ function Rosters() {
         <button aria-pressed={view === "list"} onClick={() => select(date, "list")}>List</button>
       </div>
       {view === "calendar" && <>
-        <RosterCalendar {...{ date, today, gatherings, firstMonth, lastMonth, editorHref }} onSelect={select} />
+        <MonthCalendar date={date} today={today} entries={gatherings} onSelect={select}
+          renderDay={entries => entries.map(gathering => (
+            <Link key={gathering.id} href={editorHref(gathering)}>{gathering.title}</Link>
+          ))}
+        />
         <h3 className="agenda-date">{dateLabel(date, { weekday: "long", month: "long", day: "numeric" })}</h3>
       </>}
       {visible.length ? <RosterOverview department={department} gatherings={visible} editorHref={editorHref} />
