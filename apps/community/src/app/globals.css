@@ -116,12 +116,12 @@ i {
   background: var(--green);
   color: #faf9ea;
 }
-.rail nav {
+:is(.rail, .navigation-drawer) nav {
   display: grid;
   gap: 5px;
   margin-top: 55px;
 }
-.rail nav a {
+:is(.rail, .navigation-drawer) nav a {
   display: flex;
   align-items: center;
   gap: 13px;
@@ -129,11 +129,11 @@ i {
   font-weight: 550;
   border-radius: 7px;
 }
-.rail a[aria-current] {
+:is(.rail, .navigation-drawer) a[aria-current] {
   background: #dee6d8;
   color: var(--green);
 }
-.rail nav a:hover {
+:is(.rail, .navigation-drawer) nav a:hover {
   background: #e7e9dd;
 }
 .rail-bottom {
@@ -190,7 +190,8 @@ i {
   font-size: 12px;
   color: var(--muted);
 }
-.bottom-nav {
+.navigation-trigger,
+.masthead-profile {
   display: none;
 }
 .service-switch {
@@ -667,13 +668,13 @@ hr {
     display: none;
   }
   .content {
-    padding: 0 20px 100px;
+    padding: 0 20px max(28px, env(safe-area-inset-bottom));
   }
   .masthead {
     height: 55px;
   }
   .masthead-logo {
-    height: 32px;
+    display: none;
   }
   .masthead .local {
     display: none;
@@ -697,32 +698,36 @@ hr {
     grid-template-columns: 1fr;
     margin-top: 23px;
   }
-  .bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: var(--paper);
-    border-top: 1px solid var(--rule);
-    display: flex;
-    z-index: 2;
-    padding: 6px 5px max(6px, env(safe-area-inset-bottom));
-  }
-  .bottom-nav a {
-    flex: 1;
+  .navigation-trigger,
+  .masthead-profile {
     display: grid;
-    justify-items: center;
-    align-content: center;
-    gap: 3px;
-    min-height: 48px;
-    font-size: 10px;
-    font-weight: 600;
-    color: var(--muted);
+    place-items: center;
+    width: 44px;
+    height: 44px;
   }
-  .bottom-nav a[aria-current] {
+  .masthead-profile[aria-current] {
     background: var(--wash);
-    border-radius: 6px;
-    color: var(--green);
+    border-radius: 7px;
+  }
+  .navigation-drawer {
+    inset: 0 auto 0 0;
+    margin: 0;
+    width: min(300px, 85vw);
+    height: 100dvh;
+    max-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    background: var(--rail);
+  }
+  .navigation-drawer .sheet {
+    min-height: 100%;
+  }
+  .navigation-drawer nav {
+    margin-top: 24px;
+  }
+  .navigation-drawer .close {
+    width: 44px;
+    height: 44px;
   }
   .sheet {
     padding: 26px 20px;
@@ -742,6 +747,13 @@ hr {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .navigation-drawer[open] {
+    animation: drawer-enter 180ms ease-out;
+  }
+  @keyframes drawer-enter {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+  }
   button,
   a {
     transition: background-color 0.15s ease;

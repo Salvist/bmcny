@@ -19,9 +19,12 @@ const tabs = {
   serving: "Serving",
 } as const;
 type Tab = keyof typeof tabs;
-const destinations = [
+const drawerDestinations = [
   ["week", "home"],
   ["services", "services"],
+] as const;
+const destinations = [
+  ...drawerDestinations,
   ["profile", "person"],
 ] as const;
 const storageKey = "bmcny-community-v1";
@@ -74,10 +77,12 @@ export default function CommunityApp({ children }: { children: ReactNode }) {
     setSelection({ item, action });
   }
   const [tools, setTools] = useState(false);
+  const [navigationOpen, setNavigationOpen] = useState(false);
   const [reset, setReset] = useState(false);
   const [day, setDay] = useState("");
   if (pathname !== previousPath) {
     setPreviousPath(pathname);
+    setNavigationOpen(false);
     setSelection(undefined);
     setTools(false);
     if (currentServiceView) setLastServiceView(currentServiceView);
@@ -118,6 +123,17 @@ export default function CommunityApp({ children }: { children: ReactNode }) {
     try { localStorage.setItem(serviceViewKey, currentServiceView); } catch { /* Keep selection in memory. */ }
   }, [currentServiceView]);
 
+  useEffect(() => {
+    if (!navigationOpen) return;
+    const mobile = window.matchMedia("(max-width: 760px)");
+    const closeOnDesktop = () => {
+      if (!mobile.matches) setNavigationOpen(false);
+    };
+    mobile.addEventListener("change", closeOnDesktop);
+    closeOnDesktop();
+    return () => mobile.removeEventListener("change", closeOnDesktop);
+  }, [navigationOpen]);
+
   function signIn(value?: Provider) {
     setProvider(value);
     try {
@@ -156,9 +172,11 @@ export default function CommunityApp({ children }: { children: ReactNode }) {
   const scheduleItems = [...schedule.values()].sort(compare);
   const section = tab === "events" ? "services" : tab === "schedule" || tab === "serving" ? "profile" : tab;
   const pageTitle = section === "profile" && !signedIn ? tabs.profile : tab === "events" ? tabs.services : tabs[tab];
-  const navigation = destinations.map(([k, icon]) => (
+  const profileCurrent = section === "profile" ? (tab === "profile" ? "page" : "location") : undefined;
+  const navigation = (links: readonly (typeof destinations)[number][], onNavigate?: () => void) => links.map(([k, icon]) => (
     <Link
       key={k}
+      onNavigate={onNavigate}
       href={k === "week" ? "/" : k === "services" ? "/" + (currentServiceView ?? lastServiceView) : "/" + k}
       aria-current={section === k ? (tab === "schedule" || tab === "serving" ? "location" : "page") : undefined}
     >
@@ -181,7 +199,7 @@ export default function CommunityApp({ children }: { children: ReactNode }) {
             BMCNY<small>Community</small>
           </span>
         </Link>
-        <nav aria-label="Main navigation">{navigation}</nav>
+        <nav aria-label="Main navigation">{navigation(destinations)}</nav>
         <div className="rail-bottom">
           <small>
             Bethany Miracle Center
@@ -193,18 +211,36 @@ export default function CommunityApp({ children }: { children: ReactNode }) {
       <main className="content">
         <header className="masthead">
           <span>
+            <button
+              className="navigation-trigger"
+              aria-label="Open navigation"
+              aria-haspopup="dialog"
+              aria-expanded={navigationOpen}
+              onClick={event => {
+                event.currentTarget.focus();
+                setNavigationOpen(true);
+              }}
+            >
+              <Icon name="menu" size={24} />
+            </button>
             <img className="masthead-logo" src="/logo-mark.png" alt="" />
             <h1>{pageTitle}</h1>
           </span>
           <span className="local">
             <i /> New York, NY
           </span>
+          <Link className="masthead-profile" href="/profile" aria-label="Profile" aria-current={profileCurrent}>
+            <Icon name="person" size={24} />
+          </Link>
         </header>
         {children}
         </main>
-        <nav className="bottom-nav" aria-label="Mobile navigation">
-          {navigation}
-        </nav>
+        {navigationOpen && (
+          <Dialog className="navigation-drawer" title="Main navigation" onClose={() => setNavigationOpen(false)}>
+            <h2>Menu</h2>
+            <nav aria-label="Main navigation">{navigation(drawerDestinations, () => setNavigationOpen(false))}</nav>
+          </Dialog>
+        )}
         {opened && (
           <Detail
             key={opened.id}
