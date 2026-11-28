@@ -22,7 +22,10 @@ export function RosterEditor({ roster, published, demo, change }: {
   const { duties, meetingTime, finishTime, crewNote } = current;
   const alerts = warnings(current, published, demo);
   const signature = JSON.stringify([current, alerts]);
-  const members = demo.scheduling.members[roster.department] ?? [];
+  const { leader, member, members: departmentMembers } = demo.scheduling;
+  const members = new Set(departmentMembers[roster.department]);
+  if (leader) members.add(member);
+  const volunteers = [...members];
   function edit(fields: Partial<Pick<Roster, "duties" | "meetingTime" | "finishTime" | "crewNote">>) {
     setCurrent(before => ({ ...before, ...fields }));
     setAck("");
@@ -68,7 +71,7 @@ export function RosterEditor({ roster, published, demo, change }: {
           <fieldset key={d.id}>
             <legend>Assignment {index + 1}</legend>
             <div className="roster-fields">
-              <label>Volunteer<select value={d.member} onChange={(e) => patch(d.id, { member: e.target.value })}>{members.map((m) => <option key={m} value={m}>{directory[m]}</option>)}</select></label>
+              <label>Volunteer<select value={d.member} onChange={(e) => patch(d.id, { member: e.target.value })}>{volunteers.map((m) => <option key={m} value={m}>{directory[m]}</option>)}</select></label>
               <label>Role<input required value={d.role} onChange={(e) => patch(d.id, { role: e.target.value })} /></label>
             </div>
             <div className="actions">
@@ -78,8 +81,8 @@ export function RosterEditor({ roster, published, demo, change }: {
           </fieldset>
         );
       })}
-      <button type="button" className="secondary" disabled={!members.length} onClick={() => edit({ duties: [...duties, {
-        id: crypto.randomUUID(), member: members[0], role: "",
+      <button type="button" className="secondary" disabled={!volunteers.length} onClick={() => edit({ duties: [...duties, {
+        id: crypto.randomUUID(), member: volunteers[0], role: "",
       }] })}>Add assignment</button>
       {alerts.length > 0 && (
         <div className="roster-warning">
