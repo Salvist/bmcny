@@ -1,4 +1,4 @@
-import { compare, time, type Demo, type Gathering, type Status } from "./bulletin";
+import { compare, serviceOccurrences, time, type Demo, type Gathering, type Status } from "./bulletin";
 import type { bulletin } from "./bulletin";
 
 export const directory: Record<string, string> = {
@@ -90,39 +90,30 @@ export function rosterStatus(department: Department, gathering: Gathering, publi
   if (warnings(roster, published, demo).length) return "Needs review";
   return demo.scheduling.drafts[key] ? "Draft" : "Published";
 }
-function moveWeek(g: Gathering, weeks = 1): Gathering {
-  const day = new Date(g.date + "T12:00:00Z");
-  day.setUTCDate(day.getUTCDate() + 7 * weeks);
-  const date = day.toISOString().slice(0, 10);
-  return { ...g, date, id: g.id.replace(g.date, date) };
-}
 export function scheduleData(data: ReturnType<typeof bulletin>, state: Scheduling) {
-  // Keep Sunday's roster visible after the public bulletin advances to the next service.
-  const services = data.services.flatMap(g => {
-    const previous = moveWeek(g, -1);
-    return previous.date === data.today ? [previous, g, moveWeek(g)] : [g, moveWeek(g)];
-  });
-  const gatherings = [...services, ...data.events];
+  const services = serviceOccurrences(data.today, 14);
+  const choices = new Map(services.map(g => [g.id, g]));
   const rosters: Record<string, Roster> = {};
   function seed(department: Department, gathering: Gathering, duties: Duty[]) {
     rosters[rosterKey(department, gathering)] = { department, gathering, duties };
   }
-  for (const gathering of services.filter(g => g.title === data.worship.title)) {
+  for (const gathering of services.filter(g => g.id === "worship-" + g.date)) {
     const week = Math.round((Date.parse(gathering.date) - Date.UTC(2026, 10, 29)) / 604800000);
     seed("PAW and AVL", gathering, [
       { id: "keys-" + gathering.id, member: week % 2 === 0 ? "alex" : "sam", role: "Keyboard", arrival: 1035, finish: 1155, instructions: "Meet the music team on stage for sound check." },
       { id: "vocals-" + gathering.id, member: "maya", role: "Vocals", arrival: 1035, finish: 1155, instructions: "Join the keyboard player for sound check." },
     ]);
   }
-  for (const gathering of services.filter(g => g.title === "Sunday Worship Online")) {
+  for (const gathering of services.filter(g => g.id === "online-" + g.date)) {
     seed("Online", gathering, [
       { id: "zoom-" + gathering.id, member: "alex", role: "Zoom operator", arrival: 585, finish: 675, instructions: "Open the Zoom room and check the host audio before worship." },
     ]);
   }
-  Object.assign(rosters, state.published);
-  const choices = new Map(gatherings.map(g => [g.id, g]));
-  for (const roster of [...Object.values(rosters), ...Object.values(state.drafts)]) {
-    if (roster.gathering.date >= data.today) choices.set(roster.gathering.id, roster.gathering);
+  for (const [key, roster] of Object.entries(state.published)) {
+    rosters[key] = { ...roster, gathering: choices.get(roster.gathering.id) ?? roster.gathering };
+  }
+  for (const { gathering } of [...Object.values(state.published), ...Object.values(state.drafts)]) {
+    if (gathering.date >= data.today && !choices.has(gathering.id)) choices.set(gathering.id, gathering);
   }
   return { rosters, gatherings: [...choices.values()].sort(compare) };
 }

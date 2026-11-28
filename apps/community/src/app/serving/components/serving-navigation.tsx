@@ -9,20 +9,14 @@ const destinations = [
   { href: "/serving/team", label: "Team" },
 ] as const;
 
-export function ServingNavigation() {
+export function ServingLinks({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   const department = useSearchParams().get("department");
   const query = department ? "?department=" + encodeURIComponent(department) : "";
-  return (
-    <nav className="service-switch serving-tabs" aria-label="Serving views">
-      {destinations.map(({ href, label }) => {
-        const active = href === "/serving" ? pathname === href : pathname.startsWith(href);
-        return (
-          <Link key={href} href={href + query} aria-current={active ? "page" : undefined}>
-            {label}
-          </Link>
-        );
-      })}
-    </nav>
-  );
+  return destinations.map(({ href, label }) => {
+    const current = pathname === href ? "page"
+      : href !== "/serving" && pathname.startsWith(href + "/") ? "location" : undefined;
+    return <Link key={href} href={href + query} aria-current={current} onNavigate={onNavigate}>{label}</Link>;
+  });
 }
+

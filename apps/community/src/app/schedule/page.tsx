@@ -16,7 +16,6 @@ export default function SchedulePage() {
   return (
     <>
       <div className="schedule-toolbar">
-        <Link href="/profile" className="text-btn">Back to Profile</Link>
         <button className="secondary" onClick={preview}>
           {demo.volunteer
             ? (demo.scheduling.leader ? "Department leader" : directory[demo.scheduling.member]) + " · Switch view"

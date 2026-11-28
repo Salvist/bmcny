@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { useState } from "react";
 import { ProviderMark, type Provider } from "@/app/components/account";
 import { Dialog } from "@/app/components/detail-dialog";
@@ -111,9 +110,6 @@ export function MemberPage({ demo, provider, saveProfile, savePreferences, onPre
     </section>
     <section className="member-account"><h2>Account settings</h2>
       <div className="member-settings">
-        <button onClick={() => setPanel("details")}><Icon name="person" />Personal details<Icon name="chevron" size={16}/></button>
-        <Link href="/schedule"><Icon name="events" />Schedule<Icon name="chevron" size={16}/></Link>
-        <Link href="/serving"><Icon name="schedule" />Serving<Icon name="chevron" size={16}/></Link>
         <button onClick={() => setPanel("notifications")}><Icon name="bell" />Notifications<Icon name="chevron" size={16}/></button>
         <button onClick={() => setPanel("provider")}><ProviderMark provider={provider}/>Sign-in method ({provider})<Icon name="chevron" size={16}/></button>
       </div>

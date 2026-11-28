@@ -11,7 +11,11 @@ export function DepartmentPicker({ department }: { department: Department }) {
   return (
     <label>
       Department
-      <select value={department} onChange={(e) => router.replace(pathname + "?department=" + encodeURIComponent(e.target.value))}>
+      <select value={department} onChange={(e) => {
+        const params = new URLSearchParams(window.location.search);
+        params.set("department", e.target.value);
+        router.replace(pathname + "?" + params, { scroll: false });
+      }}>
         {departments.map((d) => (
           <option key={d}>{d}</option>
         ))}

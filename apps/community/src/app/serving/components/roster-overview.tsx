@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { useCommunity } from "@/app/components/community-app";
 import { Icon } from "@/app/components/icons";
-import { dateLabel, time } from "@/app/model/bulletin";
+import { dateLabel, time, type Gathering } from "@/app/model/bulletin";
 import { rosterKey, rosterStatus, type Department } from "@/app/model/scheduling";
 
-export function RosterOverview({ department }: { department: Department }) {
-  const { demo, rosters, gatherings } = useCommunity();
+export function RosterOverview({ department, gatherings, editorHref }: {
+  department: Department; gatherings: Gathering[]; editorHref: (gathering: Gathering) => string;
+}) {
+  const { demo, rosters } = useCommunity();
   return (
     <div className="rows">
       {gatherings.map((g) => {
@@ -15,7 +17,7 @@ export function RosterOverview({ department }: { department: Department }) {
         const count = (demo.scheduling.drafts[key] ?? rosters[key])?.duties.length ?? 0;
         const status = rosterStatus(department, g, rosters, demo);
         return (
-          <Link className="row" key={g.id} href={"/serving/rosters/edit?" + new URLSearchParams({ department, gathering: g.id })}>
+          <Link className="row" key={g.id} href={editorHref(g)}>
             <span className="day">
               <small>{dateLabel(g.date, { month: "short" })}</small>
               <b>{Number(g.date.slice(-2))}</b>

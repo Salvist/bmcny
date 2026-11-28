@@ -14,7 +14,10 @@ function EditRoster() {
   const department = departmentFrom(params.get("department"));
   const { demo, change, rosters, gatherings } = useCommunity();
   const gathering = gatherings.find((g) => g.id === params.get("gathering"));
-  const back = "/serving/rosters?department=" + encodeURIComponent(department);
+  const returnParams = new URLSearchParams(params);
+  returnParams.delete("gathering");
+  returnParams.set("department", department);
+  const back = "/serving/rosters?" + returnParams;
   if (!gathering) {
     return (
       <div className="empty">
@@ -24,7 +27,8 @@ function EditRoster() {
     );
   }
   const key = rosterKey(department, gathering);
-  const roster = demo.scheduling.drafts[key] ?? rosters[key] ?? { department, gathering, duties: [] };
+  const saved = demo.scheduling.drafts[key] ?? rosters[key];
+  const roster = { department, gathering, duties: saved?.duties ?? [] };
   return (
     <section className="serving-section">
       <Link className="text-btn" href={back}>Back to rosters</Link>
