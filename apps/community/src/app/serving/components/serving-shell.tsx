@@ -1,5 +1,6 @@
 "use client";
 
+import { secondaryButton, toolbar } from "@/app/components/page-styles";
 import { useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import { BulletinLoading, useCommunity } from "@/app/components/community-app";
@@ -21,8 +22,8 @@ export function ServingShell({ leaderOnly = false, children }: { leaderOnly?: bo
     : "Explore volunteer scheduling";
   return (
     <>
-      {demo.volunteer && <div className="schedule-toolbar">
-        <button className="secondary" onClick={preview}>{persona}</button>
+      {demo.volunteer && <div className={toolbar}>
+        <button className={secondaryButton} onClick={preview}>{persona}</button>
       </div>}
       {children}
     </>

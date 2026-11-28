@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { BulletinLoading, useCommunity } from "@/app/components/community-app";
+import { actionText, emptyState, metaText, tag, textButton } from "@/app/components/page-styles";
 import { dateLabel, time } from "@/lib/model/bulletin";
 import { departmentFrom, rosterKey } from "@/lib/model/scheduling";
 import { RosterEditor } from "../../components/roster-editor";
@@ -20,9 +21,9 @@ function EditRoster() {
   const back = "/serving/rosters?" + returnParams;
   if (!gathering) {
     return (
-      <div className="empty">
+      <div className={emptyState}>
         <h3>Gathering not found</h3>
-        <Link className="text-btn" href={back}>Back to rosters</Link>
+        <Link className={textButton} href={back}>Back to rosters</Link>
       </div>
     );
   }
@@ -37,11 +38,11 @@ function EditRoster() {
     duties: [],
   };
   return (
-    <section className="serving-section">
-      <Link className="text-btn" href={back}>Back to rosters</Link>
-      <h2>{gathering.title}</h2>
-      <p className="meta">{department} · {dateLabel(gathering.date, { weekday: "short", month: "short", day: "numeric" })} · {time(gathering.minutes)} ET</p>
-      {demo.scheduling.drafts[key] && <p className="tag">Saved draft</p>}
+    <section className="my-7">
+      <Link className={actionText + " mb-3 inline-block p-1"} href={back}>Back to rosters</Link>
+      <h2 className="mb-4">{gathering.title}</h2>
+      <p className={metaText + " mt-1.5 mb-4"}>{department} · {dateLabel(gathering.date, { weekday: "short", month: "short", day: "numeric" })} · {time(gathering.minutes)} ET</p>
+      {demo.scheduling.drafts[key] && <p className={tag + " mt-1.5 mb-3.5"}>Saved draft</p>}
       <RosterEditor key={key} roster={roster} demo={demo} published={rosters} change={change} />
     </section>
   );

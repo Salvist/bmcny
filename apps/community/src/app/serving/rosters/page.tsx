@@ -1,5 +1,6 @@
 "use client";
 
+import { sectionTitle, servingHeader, switchGroup, switchOption } from "@/app/components/page-styles";
 import { Suspense, useEffect } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -8,6 +9,7 @@ import { dateLabel, type Gathering } from "@/lib/model/bulletin";
 import { MonthCalendar } from "../components/month-calendar";
 import { DepartmentPicker, useDepartment } from "../components/department-picker";
 import { RosterOverview } from "../components/roster-overview";
+import { agendaDate, calendarEntry } from "../components/serving-styles";
 import { ServingShell } from "../components/serving-shell";
 
 function Rosters() {
@@ -36,25 +38,25 @@ function Rosters() {
     return "/serving/rosters/edit?" + params;
   }
   return (
-    <section className="serving-section">
-      <div className="section-head">
-        <h2>Rosters</h2>
+    <section className="my-7">
+      <div className={servingHeader}>
+        <h2 className={sectionTitle}>Rosters</h2>
         <DepartmentPicker department={department} />
       </div>
-      <div className="service-switch" role="group" aria-label="Roster view">
-        <button aria-pressed={view === "calendar"} onClick={() => select(date, "calendar")}>Calendar</button>
-        <button aria-pressed={view === "list"} onClick={() => select(date, "list")}>List</button>
+      <div className={switchGroup} role="group" aria-label="Roster view">
+        <button className={switchOption} aria-pressed={view === "calendar"} onClick={() => select(date, "calendar")}>Calendar</button>
+        <button className={switchOption} aria-pressed={view === "list"} onClick={() => select(date, "list")}>List</button>
       </div>
       {view === "calendar" && <>
         <MonthCalendar date={date} today={today} entries={gatherings} onSelect={select}
           renderDay={entries => entries.map(gathering => (
-            <Link key={gathering.id} href={editorHref(gathering)}>{gathering.title}</Link>
+            <Link className={calendarEntry + " hover:underline mobile:px-0.5 mobile:text-[12px]"} key={gathering.id} href={editorHref(gathering)}>{gathering.title}</Link>
           ))}
         />
-        <h3 className="agenda-date">{dateLabel(date, { weekday: "long", month: "long", day: "numeric" })}</h3>
+        <h3 className={agendaDate}>{dateLabel(date, { weekday: "long", month: "long", day: "numeric" })}</h3>
       </>}
       {visible.length ? <RosterOverview department={department} gatherings={visible} editorHref={editorHref} />
-        : <p>{view === "calendar" ? "No gatherings on this day." : "No upcoming gatherings."}</p>}
+        : <p className="mt-1.5 mb-4">{view === "calendar" ? "No gatherings on this day." : "No upcoming gatherings."}</p>}
     </section>
   );
 }

@@ -1,3 +1,4 @@
+import { switchGroup, switchOption } from "./page-styles";
 import Link from "next/link";
 
 const destinations = [
@@ -7,9 +8,9 @@ const destinations = [
 
 export function ServicesNavigation({ active }: { active: "services" | "events" }) {
   return (
-    <nav className="service-switch" aria-label="Services views">
+    <nav className={switchGroup} aria-label="Services views">
       {destinations.map(({ path, label }) => (
-        <Link key={path} href={`/${path}`} aria-current={active === path ? "page" : undefined}>
+        <Link className={switchOption + " aria-[current=page]:bg-green aria-[current=page]:text-white"} key={path} href={`/${path}`} aria-current={active === path ? "page" : undefined}>
           {label}
         </Link>
       ))}

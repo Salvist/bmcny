@@ -1,11 +1,13 @@
 "use client";
 
+import { emptyState, primaryButton, secondaryButton, sectionHeader, sectionTitle, servingHeader, supportingText, switchGroup, switchOption, textButton } from "@/app/components/page-styles";
 import { useState } from "react";
 import { useCommunity } from "@/app/components/community-app";
 import { Icon } from "@/app/components/icons";
 import { label, Rows } from "@/app/components/rows";
 import { dateLabel } from "@/lib/model/bulletin";
 import { MonthCalendar } from "./components/month-calendar";
+import { agendaDate, calendarEntry } from "./components/serving-styles";
 import { ServingShell } from "./components/serving-shell";
 
 export default function ServingPage() {
@@ -31,35 +33,35 @@ function Assignments({ today }: { today: string }) {
   const visible = view === "list" ? personalShifts : personalShifts.filter(shift => shift.date === date);
 
   return (
-    <section className="serving-section">
-      <div className="section-head">
-        <h2>Assignments</h2>
+    <section className="my-7 [&_small]:mt-[5px] [&_small]:text-muted">
+      <div className={servingHeader}>
+        <h2 className={sectionTitle}>Assignments</h2>
       </div>
-      <div className="service-switch" role="group" aria-label="Assignment view">
-        <button aria-pressed={view === "list"} onClick={() => setView("list")}>List</button>
-        <button aria-pressed={view === "calendar"} onClick={() => setView("calendar")}>Calendar</button>
+      <div className={switchGroup} role="group" aria-label="Assignment view">
+        <button className={switchOption} aria-pressed={view === "list"} onClick={() => setView("list")}>List</button>
+        <button className={switchOption} aria-pressed={view === "calendar"} onClick={() => setView("calendar")}>Calendar</button>
       </div>
       {view === "calendar" && <>
         <MonthCalendar date={date} today={today} entries={personalShifts} onSelect={setSelectedDate}
           describeDay={assignmentCount}
           renderDay={entries => entries.length > 0 && <>
-            {entries.map(shift => <span className="calendar-role" key={shift.id} aria-hidden="true">{shift.title}</span>)}
-            <span className="calendar-count" aria-hidden="true">{entries.length}</span>
+            {entries.map(shift => <span className={calendarEntry + " mobile:hidden"} key={shift.id} aria-hidden="true">{shift.title}</span>)}
+            <span className={calendarEntry + " hidden self-center text-center mobile:block mobile:min-w-[22px]"} aria-hidden="true">{entries.length}</span>
           </>}
         />
-        <h3 className="agenda-date" aria-live="polite">
+        <h3 className={agendaDate} aria-live="polite">
           {dateLabel(date, { weekday: "long", month: "long", day: "numeric" })}
         </h3>
       </>}
       {visible.length ? (
         <Rows items={visible} demo={demo} open={setItem} />
       ) : view === "calendar" ? (
-        <p>No assignments on this day.</p>
+        <p className="mt-1.5 mb-4">No assignments on this day.</p>
       ) : (
-        <div className="empty">
+        <div className={emptyState}>
           <Icon name="schedule" size={30} />
           <h3>No upcoming assignments</h3>
-          <p>Published rosters for your departments show up here.</p>
+          <p className={supportingText}>Published rosters for your departments show up here.</p>
         </div>
       )}
     </section>
@@ -75,11 +77,11 @@ function MyServing() {
 
   if (!demo.volunteer) {
     return (
-      <div className="empty">
+      <div className={emptyState}>
         <Icon name="schedule" size={30} />
         <h3>Serving is for volunteers</h3>
-        <p>Assignments and availability appear here when you serve at the church.</p>
-        <button className="secondary" onClick={preview}>Explore volunteer scheduling</button>
+        <p className={supportingText}>Assignments and availability appear here when you serve at the church.</p>
+        <button className={secondaryButton} onClick={preview}>Explore volunteer scheduling</button>
       </div>
     );
   }
@@ -87,13 +89,13 @@ function MyServing() {
   return (
     <>
       <Assignments key={demo.scheduling.member} today={data.today} />
-      <section className="availability">
-        <div className="section-head">
-          <h2>Availability</h2>
+      <section className="mt-7 rounded-[10px] border border-rule bg-[#f2f4ec] px-6 py-5 mobile:p-4">
+        <div className={sectionHeader}>
+          <h2 className={sectionTitle}>Availability</h2>
         </div>
-        <p>Mark dates when you’re unavailable to serve.</p>
+        <p className={supportingText}>Mark dates when you’re unavailable to serve.</p>
         <form
-          className="date-form"
+          className="flex flex-wrap items-end gap-[9px]"
           onSubmit={(e) => {
             e.preventDefault();
             const date = new FormData(e.currentTarget).get("unavailableDate");
@@ -116,11 +118,11 @@ function MyServing() {
               onInput={(e) => setDay(e.currentTarget.value)}
             />
           </label>
-          <button className="primary">Add date</button>
+          <button className={primaryButton}>Add date</button>
         </form>
         {demo.unavailable.map((d) => (
-          <div className="unavailable" key={d}>
-            <div>
+          <div className="mt-[15px] border-t border-rule pt-3" key={d}>
+            <div className="flex justify-between">
               <strong>
                 {dateLabel(d, {
                   weekday: "short",
@@ -130,7 +132,7 @@ function MyServing() {
                 })}
               </strong>
               <button
-                className="text-btn"
+                className={textButton}
                 onClick={() =>
                   change((s) => ({
                     ...s,
@@ -144,7 +146,7 @@ function MyServing() {
             {personalShifts
               .filter((i) => i.date === d)
               .map((i) => (
-                <button className="conflict" key={i.id} onClick={() => setItem(i)}>
+                <button className="flex items-center gap-[7px] py-2.5 text-left text-green" key={i.id} onClick={() => setItem(i)}>
                   Assignment conflict · {i.title} ·{" "}
                   {label(i, demo) === "Coverage requested" ? "Coverage requested" : "Request coverage"}{" "}
                   <Icon name="arrow" size={14} />

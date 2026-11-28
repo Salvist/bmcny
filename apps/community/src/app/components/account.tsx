@@ -19,15 +19,21 @@ export function ProviderMark({ provider }: { provider: Provider }) {
   );
 }
 
+const providerButton = "relative min-h-12 w-full rounded-lg border px-[42px] py-2.5 font-semibold [&>svg]:absolute [&>svg]:top-1/2 [&>svg]:left-4 [&>svg]:-translate-y-1/2 ";
+const providerColors = {
+  Google: "border-[#848782] bg-white text-[#202124]",
+  Apple: "border-[#111] bg-[#111] text-white",
+};
+
 export function AccountChoices({ onContinue }: { onContinue: (provider: Provider) => void }) {
   const [provider, setProvider] = useState<Provider>();
   const [failed, setFailed] = useState(false);
   return (
     <>
-      {failed && <p role="alert">We couldn’t sign you in. Try again or choose another option.</p>}
-      <div className="provider-list">
+      {failed && <p className="mb-6 text-muted" role="alert">We couldn’t sign you in. Try again or choose another option.</p>}
+      <div className="provider-list grid gap-2.5">
         {(["Google", "Apple"] as const).map((name) => (
-          <button key={name} className={`provider-button ${name.toLowerCase()}`} onClick={() => {
+          <button key={name} className={providerButton + providerColors[name]} onClick={() => {
             setFailed(false);
             setProvider(name);
           }}>
