@@ -3,7 +3,7 @@
 import { BulletinLoading, useCommunity } from "@/app/components/community-app";
 import Image from "next/image";
 import { Icon } from "@/app/components/icons";
-import { dateLabel, directions, time } from "@/app/model/bulletin";
+import { dateLabel, directions, time } from "@/lib/model/bulletin";
 import { ServicesNavigation } from "@/app/components/services-navigation";
 
 export default function EventsPage() {

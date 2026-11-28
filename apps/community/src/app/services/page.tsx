@@ -3,7 +3,7 @@
 import { BulletinLoading, useCommunity } from "@/app/components/community-app";
 import { Icon } from "@/app/components/icons";
 import { ServicesNavigation } from "@/app/components/services-navigation";
-import { time } from "@/app/model/bulletin";
+import { time } from "@/lib/model/bulletin";
 
 export default function ServicesPage() {
   const { data, setItem } = useCommunity();

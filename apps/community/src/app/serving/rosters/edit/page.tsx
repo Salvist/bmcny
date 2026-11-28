@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { BulletinLoading, useCommunity } from "@/app/components/community-app";
-import { dateLabel, time } from "@/app/model/bulletin";
-import { departmentFrom, rosterKey } from "@/app/model/scheduling";
+import { dateLabel, time } from "@/lib/model/bulletin";
+import { departmentFrom, rosterKey } from "@/lib/model/scheduling";
 import { RosterEditor } from "../../components/roster-editor";
 import { ServingShell } from "../../components/serving-shell";
 

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ProviderMark, type Provider } from "@/app/components/account";
 import { Dialog } from "@/app/components/detail-dialog";
 import { Icon } from "@/app/components/icons";
-import { sampleAccount, type Demo, type MemberProfile, type Preferences } from "@/app/model/bulletin";
+import { sampleAccount, type Demo, type MemberProfile, type Preferences } from "@/lib/model/bulletin";
 
 function Avatar({ profile }: { profile: MemberProfile }) {
   const words = profile.name.trim().split(/\s+/);

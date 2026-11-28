@@ -4,7 +4,7 @@ import Link from "next/link";
 import { BulletinLoading, useCommunity } from "@/app/components/community-app";
 import { Icon } from "@/app/components/icons";
 import { Rows } from "@/app/components/rows";
-import { compare, dateLabel, time, type Gathering } from "@/app/model/bulletin";
+import { compare, dateLabel, time, type Gathering } from "@/lib/model/bulletin";
 
 function ServiceLinks({
   items,

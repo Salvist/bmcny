@@ -1,4 +1,4 @@
-import { initialScheduling, normalizeScheduling, type Scheduling } from "./scheduling";
+import { initialScheduling, normalizeScheduling, type Scheduling } from "./state";
 export const address = "92-14 63rd Dr, Rego Park, NY 11374";
 export const directions =
   "https://www.google.com/maps/search/?api=1&query=" +

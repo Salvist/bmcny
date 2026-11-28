@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, Suspense, useContext, useEffect, useState, type ReactNode } from "react";
-import { bulletin, compare, emptyDemo, restoreDemo, type Demo, type Gathering } from "../model/bulletin";
-import { assignments, directory, scheduleData, switchMember } from "../model/scheduling";
+import { bulletin, compare, emptyDemo, restoreDemo, type Demo, type Gathering } from "../../lib/model/bulletin";
+import { assignments, directory, scheduleData, switchMember } from "../../lib/model/scheduling";
 import { Detail } from "./detail";
 import { Dialog } from "./detail-dialog";
 import type { Provider } from "./account";

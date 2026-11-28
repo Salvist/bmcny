@@ -4,7 +4,7 @@ import { Suspense, useEffect } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { BulletinLoading, useCommunity } from "@/app/components/community-app";
-import { dateLabel, type Gathering } from "@/app/model/bulletin";
+import { dateLabel, type Gathering } from "@/lib/model/bulletin";
 import { MonthCalendar } from "../components/month-calendar";
 import { DepartmentPicker, useDepartment } from "../components/department-picker";
 import { RosterOverview } from "../components/roster-overview";

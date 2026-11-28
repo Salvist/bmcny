@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Dialog } from "./detail-dialog";
-import { sampleAccount } from "../model/bulletin";
+import { sampleAccount } from "../../lib/model/bulletin";
 
 export type Provider = "Google" | "Apple";
 

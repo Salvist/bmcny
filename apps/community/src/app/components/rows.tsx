@@ -1,4 +1,4 @@
-import { dateLabel, time, type Demo, type Gathering } from "../model/bulletin";
+import { dateLabel, time, type Demo, type Gathering } from "../../lib/model/bulletin";
 import { Icon } from "./icons";
 
 export function label(item: Gathering, demo: Demo) {

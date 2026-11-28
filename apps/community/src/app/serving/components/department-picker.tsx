@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { departmentFrom, departments, type Department } from "@/app/model/scheduling";
+import { departmentFrom, departments, type Department } from "@/lib/model/scheduling";
 
 export const useDepartment = () => departmentFrom(useSearchParams().get("department"));
 

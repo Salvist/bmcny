@@ -1,4 +1,4 @@
-import { directory, type Roster } from "../model/scheduling";
+import { directory, type Roster } from "../../lib/model/scheduling";
 
 export function Lineup({ roster }: { roster: Roster }) {
   return (

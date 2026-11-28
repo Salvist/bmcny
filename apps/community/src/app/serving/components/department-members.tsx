@@ -1,7 +1,7 @@
 "use client";
 
 import { useCommunity } from "@/app/components/community-app";
-import { directory, type Department } from "@/app/model/scheduling";
+import { directory, type Department } from "@/lib/model/scheduling";
 
 export function DepartmentMembers({ department }: { department: Department }) {
   const { demo, change } = useCommunity();

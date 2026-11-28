@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import type { Change } from "@/app/components/detail";
-import type { Demo } from "@/app/model/bulletin";
-import { directory, publish, rosterKey, warnings, type Duty, type Roster } from "@/app/model/scheduling";
+import type { Demo } from "@/lib/model/bulletin";
+import { directory, publish, rosterKey, warnings, type Duty, type Roster } from "@/lib/model/scheduling";
 
 const clockValue = (minute: number) => [Math.floor(minute / 60), minute % 60].map((v) => String(v).padStart(2, "0")).join(":");
 function minutes(value: string) {

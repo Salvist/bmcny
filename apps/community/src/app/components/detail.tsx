@@ -8,14 +8,14 @@ import {
   type Demo,
   type Gathering,
   type Status,
-} from "../model/bulletin";
+} from "../../lib/model/bulletin";
 import { AccountChoices, type Provider } from "./account";
 import { Dialog } from "./detail-dialog";
 import { Icon } from "./icons";
 
 import { Lineup } from "./lineup";
 import { label } from "./rows";
-import type { Roster } from "../model/scheduling";
+import type { Roster } from "../../lib/model/scheduling";
 
 export type Change = (update: (s: Demo) => Demo) => void;
 export function Detail({

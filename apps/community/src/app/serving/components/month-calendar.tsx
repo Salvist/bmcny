@@ -1,5 +1,5 @@
 import { useId, useLayoutEffect, useRef, type KeyboardEvent, type ReactNode } from "react";
-import { dateLabel, type Gathering } from "@/app/model/bulletin";
+import { dateLabel, type Gathering } from "@/lib/model/bulletin";
 import { Icon } from "@/app/components/icons";
 
 const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];

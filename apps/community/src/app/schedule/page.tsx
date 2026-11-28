@@ -5,7 +5,7 @@ import { BulletinLoading, useCommunity } from "@/app/components/community-app";
 import { Icon } from "@/app/components/icons";
 import { ProfileSignIn } from "@/app/components/profile-sign-in";
 import { Rows } from "@/app/components/rows";
-import { directory } from "@/app/model/scheduling";
+import { directory } from "@/lib/model/scheduling";
 
 export default function SchedulePage() {
   const { data, demo, provider, scheduleItems, signIn, preview, setItem } = useCommunity();

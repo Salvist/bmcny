@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import { BulletinLoading, useCommunity } from "@/app/components/community-app";
 import { ProfileSignIn } from "@/app/components/profile-sign-in";
-import { directory } from "@/app/model/scheduling";
+import { directory } from "@/lib/model/scheduling";
 
 export function ServingShell({ leaderOnly = false, children }: { leaderOnly?: boolean; children: ReactNode }) {
   const { data, demo, provider, signIn, preview } = useCommunity();

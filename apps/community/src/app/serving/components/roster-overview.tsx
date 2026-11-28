@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useCommunity } from "@/app/components/community-app";
 import { Icon } from "@/app/components/icons";
-import { dateLabel, time, type Gathering } from "@/app/model/bulletin";
-import { rosterKey, rosterStatus, type Department } from "@/app/model/scheduling";
+import { dateLabel, time, type Gathering } from "@/lib/model/bulletin";
+import { rosterKey, rosterStatus, type Department } from "@/lib/model/scheduling";
 
 export function RosterOverview({ department, gatherings, editorHref }: {
   department: Department; gatherings: Gathering[]; editorHref: (gathering: Gathering) => string;

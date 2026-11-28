@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useCommunity } from "@/app/components/community-app";
 import { Icon } from "@/app/components/icons";
 import { label, Rows } from "@/app/components/rows";
-import { dateLabel } from "@/app/model/bulletin";
+import { dateLabel } from "@/lib/model/bulletin";
 import { MonthCalendar } from "./components/month-calendar";
 import { ServingShell } from "./components/serving-shell";
 
