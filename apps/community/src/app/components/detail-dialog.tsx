@@ -3,10 +3,12 @@ import { Icon } from "./icons";
 
 export function Dialog({
   title,
+  className,
   onClose,
   children,
 }: {
   title: string;
+  className?: string;
   onClose: () => void;
   children: ReactNode;
 }) {
@@ -23,6 +25,7 @@ export function Dialog({
   return (
     <dialog
       ref={ref}
+      className={className}
       aria-label={title}
       onCancel={(event) => {
         event.preventDefault();

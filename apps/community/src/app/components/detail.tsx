@@ -8,14 +8,14 @@ import {
   type Demo,
   type Gathering,
   type Status,
-} from "../model/bulletin";
+} from "../../lib/model/bulletin";
 import { AccountChoices, type Provider } from "./account";
 import { Dialog } from "./detail-dialog";
 import { Icon } from "./icons";
 
 import { Lineup } from "./lineup";
 import { label } from "./rows";
-import type { Roster } from "../model/scheduling";
+import type { Roster } from "../../lib/model/scheduling";
 
 export type Change = (update: (s: Demo) => Demo) => void;
 export function Detail({
@@ -59,7 +59,7 @@ export function Detail({
         {item.kind} / {item.category}
       </span>
       <h2>{item.title}</h2>
-      <p>{item.text}</p>
+      {item.kind !== "Assignment" && <p>{item.text}</p>}
       {item.kind === "Event" && item.image && (
         <div className="event-photo">
           <Image src={item.image} alt="" fill sizes="(max-width: 600px) 100vw, 520px" />
@@ -82,9 +82,9 @@ export function Detail({
           <span>
             {item.arrival !== undefined ? (
               <>
-                <strong>Arrive at {time(item.arrival)}</strong>
+                <strong>Crew meeting at {time(item.arrival)} ET</strong>
                 <small>{item.gatheringTitle ?? "Service"} starts at {time(item.minutes)} ET</small>
-                {item.finish !== undefined && <small>Finish at {time(item.finish)} ET</small>}
+                {item.finish !== undefined && <small>Crew finishes at {time(item.finish)} ET</small>}
               </>
             ) : (
               time(item.minutes) + " ET"
@@ -124,6 +124,7 @@ export function Detail({
       </div>
       {item.kind === "Assignment" ? (
         <>
+          {item.text && <><h3>Crew note</h3><p className="crew-note">{item.text}</p></>}
           {roster && <><h3>Team roster</h3><Lineup roster={roster}/></>}
           {status === "Coverage requested" && <span className="tag" role="status">{status}</span>}
           {status !== "Coverage requested" && (

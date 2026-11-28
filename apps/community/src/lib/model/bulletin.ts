@@ -1,4 +1,4 @@
-import { initialScheduling, normalizeScheduling, type Scheduling } from "./scheduling";
+import { initialScheduling, normalizeScheduling, type Scheduling } from "./state";
 export const address = "92-14 63rd Dr, Rego Park, NY 11374";
 export const directions =
   "https://www.google.com/maps/search/?api=1&query=" +
@@ -78,6 +78,84 @@ export function compare(a: Gathering, b: Gathering) {
     (a.arrival ?? a.minutes) - (b.arrival ?? b.minutes)
   );
 }
+function make(
+  key: string,
+  date: string,
+  details: Omit<Gathering, "id" | "date">,
+): Gathering {
+  return { ...details, date, id: key + "-" + date };
+}
+
+const sunday = { days: [0], recurrence: "Every Sunday" };
+const onsite = { ...sunday, place: "Rego Park", minutes: 1080 };
+const zoom = { place: "Zoom", online: true };
+const weeklyServices = {
+  worship: {
+    ...onsite,
+    title: "Sunday Service On-site",
+    category: "Worship",
+    audience: "Everyone",
+    text: "Gather with the church for worship, prayer, and a message. English translation is available upon request.",
+  },
+  kids: {
+    ...onsite,
+    title: "Kids Church",
+    category: "Kids",
+    audience: "Children ages 3–12",
+    text: "An English-language gathering for children during Sunday worship.",
+  },
+  youth: {
+    ...onsite,
+    title: "BMC Youth",
+    category: "Youth",
+    audience: "Teenagers ages 13–18",
+    text: "An English-language Sunday gathering for teenagers to worship and grow together.",
+  },
+  online: {
+    ...sunday,
+    ...zoom,
+    title: "Sunday Service Online",
+    category: "Worship",
+    audience: "Everyone",
+    minutes: 600,
+    text: "Join the Sunday morning congregation from home.",
+  },
+  prayer: {
+    ...zoom,
+    days: [1, 2, 3, 4, 5, 6],
+    title: "Morning Prayer",
+    category: "Prayer",
+    audience: "Everyone",
+    minutes: 330,
+    recurrence: "Monday–Saturday",
+    text: "Begin the day together with Scripture and prayer.",
+  },
+  "worship-from-home": {
+    ...zoom,
+    days: [4],
+    title: "Worship From Home",
+    category: "Worship",
+    audience: "Everyone",
+    minutes: 1200,
+    recurrence: "Every Thursday",
+    text: "Join the church for Thursday evening worship on Zoom.",
+  },
+};
+const serviceEntries = Object.entries(weeklyServices);
+
+export function serviceOccurrences(startDate: string, dayCount: number): Gathering[] {
+  const day = new Date(startDate + "T12:00:00Z");
+  const occurrences: Gathering[] = [];
+  for (let offset = 0; offset < dayCount; offset++, day.setUTCDate(day.getUTCDate() + 1)) {
+    for (const [key, { days, ...details }] of serviceEntries) {
+      if (days.includes(day.getUTCDay())) {
+        occurrences.push(make(key, iso(day), { ...details, kind: "Service" }));
+      }
+    }
+  }
+  return occurrences.sort(compare);
+}
+
 export function bulletin(now: Date) {
   const local = new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/New_York",
@@ -92,68 +170,13 @@ export function bulletin(now: Date) {
   const today = [part("year"), part("month"), part("day")].join("-");
   const minute = Number(part("hour")) * 60 + Number(part("minute"));
   const start = new Date(today + "T12:00:00Z");
-  function next(days: number[], at: number) {
-    const d = new Date(start);
-    if (at <= minute) d.setUTCDate(d.getUTCDate() + 1);
-    while (!days.includes(d.getUTCDay())) d.setUTCDate(d.getUTCDate() + 1);
-    return iso(d);
-  }
-  function make(
-    key: string,
-    date: string,
-    details: Omit<Gathering, "id" | "date">,
-  ): Gathering {
-    return { ...details, date, id: key + "-" + date };
-  }
-  const sunday = next([0], 1080);
-  const onsite = {
-    place: "Rego Park",
-    kind: "Service" as const,
-    minutes: 1080,
-    recurrence: "Every Sunday",
-    category: "Worship",
-    audience: "Everyone",
-  };
-  const worship = make("worship", sunday, {
-    ...onsite,
-    title: "Sunday Worship",
-    text: "Gather with the church for worship, prayer, and a message. English translation is available upon request.",
+  const services = serviceEntries.map(([key, { days, ...details }]) => {
+    const day = new Date(start);
+    if (details.minutes <= minute) day.setUTCDate(day.getUTCDate() + 1);
+    while (!days.includes(day.getUTCDay())) day.setUTCDate(day.getUTCDate() + 1);
+    return make(key, iso(day), { ...details, kind: "Service" });
   });
-  const services = [
-    worship,
-    make("kids", sunday, {
-      ...onsite,
-      title: "Kids Church",
-      category: "Kids",
-      audience: "Children ages 3–12",
-      text: "An English-language gathering for children during Sunday worship.",
-    }),
-    make("youth", sunday, {
-      ...onsite,
-      title: "BMC Youth",
-      category: "Youth",
-      audience: "Teenagers ages 13–18",
-      text: "An English-language Sunday gathering for teenagers to worship and grow together.",
-    }),
-    make("online", next([0], 600), {
-      ...onsite,
-      title: "Sunday Worship Online",
-      minutes: 600,
-      place: "Zoom",
-      online: true,
-      text: "Join the Sunday morning congregation from home.",
-    }),
-    make("prayer", next([1, 2, 3, 4, 5, 6], 330), {
-      ...onsite,
-      title: "Morning Prayer",
-      category: "Prayer",
-      minutes: 330,
-      place: "Zoom",
-      online: true,
-      recurrence: "Monday–Saturday",
-      text: "Begin the day together with Scripture and prayer.",
-    }),
-  ];
+  const [worship] = services;
   const event = {
     kind: "Event" as const,
     place: "Rego Park",
