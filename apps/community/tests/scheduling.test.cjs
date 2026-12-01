@@ -11,8 +11,11 @@ require.extensions[".ts"] = (module, filename) => {
   });
   module._compile(outputText, filename);
 };
-const { bulletin, emptyDemo, restoreDemo } = require("../src/app/model/bulletin.ts");
-const { assignments, publish, rosterKey, rosterStatus, scheduleData, switchMember, warnings } = require("../src/app/model/scheduling.ts");
+const { bulletin, emptyDemo, restoreDemo } = require("../src/lib/model/bulletin.ts");
+const { assignments, scheduleData } = require("../src/lib/model/schedule-data.ts");
+const { publish, rosterStatus, warnings } = require("../src/lib/model/publishing.ts");
+const { rosterKey } = require("../src/lib/model/roster.ts");
+const { switchMember } = require("../src/lib/model/state.ts");
 
 const data = bulletin(new Date("2026-11-24T17:00:00Z"));
 const published = demo => scheduleData(data, demo.scheduling).rosters;
@@ -23,7 +26,7 @@ test("first Sunday has two independent assignments, followed by an off-duty PAW 
   const rosters = published(demo);
   const shifts = assignments(rosters, "alex");
   const [zoom, music] = shifts;
-  assert.deepEqual([zoom.arrival, music.arrival], [585, 1035]);
+  assert.deepEqual([zoom.arrival, music.arrival], [585, 915]);
   assert.equal(zoom.date, music.date);
   assert.deepEqual(shifts.filter(s => s.category === "PAW and AVL").map(s => s.title), ["Keyboard"]);
   assert.deepEqual(rosters[music.rosterId].duties.map(d => d.member), ["alex", "maya"]);
@@ -86,10 +89,10 @@ test("overlaps use full serving intervals and availability follows the volunteer
   demo = switchMember(demo, "jo", true);
   assert.deepEqual(demo.unavailable, []);
   const alerts = warnings(draft, rosters, demo);
-  assert.ok(alerts.some(s => s.includes("Keyboard") && s.includes("5:15 PM")));
+  assert.ok(alerts.some(s => s.includes("Keyboard") && s.includes("3:15 PM")));
   assert.ok(alerts.some(s => s.includes("unavailable")));
   assert.equal(publish(demo, draft, rosters, false), demo);
-  assert.equal(published(publish(demo, draft, rosters, true))[zoom.rosterId].finishTime, 1036);
+  assert.equal(published(publish(demo, draft, rosters, true))[zoom.rosterId].finishTime, 916);
 });
 
 test("member data survives a reload and preview persona changes", () => {
@@ -137,9 +140,9 @@ test("rosters list every weekly service in the 14-day window, including earlier 
   ]);
   assert.deepEqual(week.filter(g => g.date === "2026-11-29").map(g => [g.id, g.title, g.minutes]), [
     ["online-2026-11-29", "Sunday Service Online", 600],
-    ["worship-2026-11-29", "Sunday Service On-site", 1080],
-    ["kids-2026-11-29", "Kids Church", 1080],
-    ["youth-2026-11-29", "BMC Youth", 1080],
+    ["worship-2026-11-29", "Sunday Service On-site", 960],
+    ["kids-2026-11-29", "Kids Church", 960],
+    ["youth-2026-11-29", "BMC Youth", 960],
   ]);
   assert.equal(data.services.length, 6);
   assert.equal(data.services.find(g => g.title === "Morning Prayer").date, "2026-11-25");
@@ -179,6 +182,6 @@ test("Sunday service times follow New York local time across daylight saving", (
   for (const bulletinData of [before, after]) {
     assert.equal(bulletinData.minute, 601);
     const { gatherings } = scheduleData(bulletinData, emptyDemo().scheduling);
-    assert.deepEqual(gatherings.filter(g => g.date === bulletinData.today).map(g => g.minutes), [600, 1080, 1080, 1080]);
+    assert.deepEqual(gatherings.filter(g => g.date === bulletinData.today).map(g => g.minutes), [600, 960, 960, 960]);
   }
 });

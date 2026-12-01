@@ -12,7 +12,7 @@ export function scheduleData(data: ReturnType<typeof bulletin>, state: Schedulin
   for (const gathering of services.filter(g => g.id === "worship-" + g.date)) {
     const week = Math.round((Date.parse(gathering.date) - Date.UTC(2026, 10, 29)) / 604800000);
     seed({
-      department: "PAW and AVL", gathering, meetingTime: 1035, finishTime: 1155,
+      department: "PAW and AVL", gathering, meetingTime: 915, finishTime: 1035,
       crewNote: "Meet on stage for sound check.",
       duties: [
         { id: "keys-" + gathering.id, member: week % 2 === 0 ? "alex" : "sam", role: "Keyboard" },

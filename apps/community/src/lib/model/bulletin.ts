@@ -87,7 +87,7 @@ function make(
 }
 
 const sunday = { days: [0], recurrence: "Every Sunday" };
-const onsite = { ...sunday, place: "Rego Park", minutes: 1080 };
+const onsite = { ...sunday, place: "Rego Park", minutes: 960 };
 const zoom = { place: "Zoom", online: true };
 const weeklyServices = {
   worship: {

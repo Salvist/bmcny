@@ -118,7 +118,7 @@
       "onSite": {
         "title": "Sunday Service On-site",
         "upperFloor": "Upper Floor",
-        "time": "Every Sunday at 6PM (EST)",
+        "time": "Every Sunday at 4PM (EST)",
         "note": "English translation is available upon request."
       },
       "online": {
@@ -131,13 +131,13 @@
       "kids": {
         "title": "Kids Church",
         "lowerFloor": "Lower Floor",
-        "time": "Every Sunday at 6PM (EST)",
+        "time": "Every Sunday at 4PM (EST)",
         "note": "Service is available for children aged 3-12 years old and in English."
       },
       "youth": {
         "title": "BMC Youth",
         "lowerFloor": "Lower Floor",
-        "time": "Every Sunday at 6PM (EST)",
+        "time": "Every Sunday at 4PM (EST)",
         "note": "Service is available for teenagers aged 13-18 years old and in English."
       }
     },

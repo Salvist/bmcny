@@ -228,7 +228,7 @@ export default function Header() {
                       <p className="font-semibold text-charcoal">
                         {t("serviceTimes")}
                       </p>
-                      <p>Sunday: 6PM (EST) - On-site</p>
+                      <p>Sunday: 4PM (EST) - On-site</p>
                       <p>Sunday: 10AM (EST) - Online</p>
                     </div>
                   </div>

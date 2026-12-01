@@ -118,7 +118,7 @@
         "onSite": {
             "title": "Ibadah Minggu Langsung",
             "upperFloor": "Lantai Atas",
-            "time": "Setiap Minggu pukul 6PM (EST)",
+            "time": "Setiap Minggu pukul 4PM (EST)",
             "note": "Terjemahan bahasa Inggris tersedia jika diminta."
         },
         "online": {
@@ -131,13 +131,13 @@
         "kids": {
             "title": "Gereja Anak",
             "lowerFloor": "Lantai Bawah",
-            "time": "Setiap Minggu pukul 6PM (EST)",
+            "time": "Setiap Minggu pukul 4PM (EST)",
             "note": "Ibadah tersedia untuk anak-anak usia 3-12 tahun dan dalam bahasa Inggris."
         },
         "youth": {
             "title": "BMC Youth",
             "lowerFloor": "Lantai Bawah",
-            "time": "Setiap Minggu pukul 6PM (EST)",
+            "time": "Setiap Minggu pukul 4PM (EST)",
             "note": "Ibadah tersedia untuk remaja usia 13-18 tahun dan dalam bahasa Inggris."
         }
     },
