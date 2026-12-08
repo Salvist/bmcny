@@ -46,10 +46,10 @@
   border-radius: 100px;
   padding: .85rem 1.6rem;
   font-weight: 600;
+  background: var(--gold);
   color: #490e20;
 }
-.open { background: var(--gold); }
-.open:hover { background: #ffe5ae; }
+.open:hover, .submit button:enabled:hover { background: #ffe5ae; }
 .open span { font-size: 1.2em; }
 .page :focus-visible, .envelopeButton:focus-visible { outline: 2px solid #ffdf93; outline-offset: 5px; }
 
