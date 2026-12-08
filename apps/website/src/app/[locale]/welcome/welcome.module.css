@@ -199,7 +199,7 @@
 .card {
   margin: auto;
   max-width: 68rem;
-  padding: clamp(3rem, 7vw, 7rem) clamp(1.25rem, 5vw, 4rem);
+  padding: clamp(3rem, 7vw, 7rem) clamp(1.25rem, 5vw, 4rem) 1.5rem;
   display: grid;
   gap: 2rem;
 }
@@ -238,10 +238,23 @@
 .choices label:has(:checked) { background: #682435; border-color: var(--gold); }
 .submit button {
   width: 100%;
-  cursor: not-allowed;
-  background: #cfac7e;
+  cursor: pointer;
 }
-.submit p { margin-top: .65rem; color: #e4c7bd; font-size: .875rem; }
+.submit button:disabled { cursor: wait; opacity: .65; }
+.error { margin-top: .5rem; color: #ffd1cf; font-size: .875rem; }
+.form [aria-invalid=true] { outline: 2px solid #ffd1cf; outline-offset: 2px; }
+.confirmation { align-self: start; font-size: 1.125rem; }
+.envelopeReplay { padding: clamp(2.5rem, 6vw, 5rem) 1.25rem .75rem; text-align: center; }
+.envelopeReplay button {
+  min-height: 2.75rem;
+  padding: .5rem .75rem;
+  color: rgb(228 199 189 / 40%);
+  font-size: .875rem;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+  cursor: pointer;
+}
+.envelopeReplay button:hover { color: rgb(228 199 189 / 85%); }
 
 @media (min-width: 38rem) {
   .pair, .choices { grid-template-columns: 1fr 1fr; }

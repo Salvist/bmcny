@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import styles from "./welcome.module.css";
 
 const storageKey = "bmcny.welcome.envelopeOpened";
@@ -19,17 +19,23 @@ function hasOpenedEnvelope() {
   }
 }
 
-export default function WelcomeEnvelope({ hint }: { hint: string }) {
+type Props = { hint: string; reopenLabel: string; children: ReactNode };
+
+export default function WelcomeEnvelope({ hint, reopenLabel, children }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const fallbackTimer = useRef<number | undefined>(undefined);
+  const replaying = useRef(false);
   const [opening, setOpening] = useState(false);
 
   function revealGreeting() {
     window.clearTimeout(fallbackTimer.current);
+    fallbackTimer.current = undefined;
     const dialog = dialogRef.current;
     if (!dialog?.open) return;
 
     dialog.close();
+    replaying.current = false;
+    setOpening(false);
     document.getElementById("christmas-greeting")?.focus();
   }
 
@@ -38,7 +44,7 @@ export default function WelcomeEnvelope({ hint }: { hint: string }) {
     if (!dialog.open && !hasOpenedEnvelope()) dialog.showModal();
 
     function syncVisit() {
-      if (dialog.open && fallbackTimer.current === undefined && hasOpenedEnvelope()) {
+      if (dialog.open && !replaying.current && fallbackTimer.current === undefined && hasOpenedEnvelope()) {
         revealGreeting();
       }
     }
@@ -73,6 +79,7 @@ export default function WelcomeEnvelope({ hint }: { hint: string }) {
     <>
       <dialog
         ref={dialogRef}
+        id="welcome-envelope"
         className={styles.envelopeDialog}
         aria-label={hint}
         data-opening={opening}
@@ -97,6 +104,16 @@ export default function WelcomeEnvelope({ hint }: { hint: string }) {
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: showBeforePaint }}
       />
+      {children}
+      <div className={styles.envelopeReplay}>
+        <button type="button" aria-haspopup="dialog" aria-controls="welcome-envelope"
+          onClick={() => {
+            replaying.current = true;
+            dialogRef.current?.showModal();
+          }}>
+          {reopenLabel}
+        </button>
+      </div>
     </>
   );
 }

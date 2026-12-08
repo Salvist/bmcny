@@ -3,6 +3,7 @@
         "title": "Welcome!",
         "openCard": "I feel blessed",
         "openEnvelope": "Tap to open the envelope",
+        "reopenEnvelope": "Reopen envelope",
         "greeting": "Merry Christmas",
         "thanks": "Thank you for joining us today. We’re glad you’re here.",
         "blessing": "We feel blessed to have you with us today.",
@@ -16,7 +17,17 @@
         "baptism": "Baptism",
         "prayer": "How can we pray for you?",
         "submit": "Submit",
-        "preview": "Preview only. Your answers stay on this page."
+        "submitting": "Sending…",
+        "success": "Thank you. We received your Welcome Card.",
+        "errors": {
+            "nameRequired": "Enter your name.",
+            "nameTooLong": "Enter a name with 120 characters or fewer.",
+            "phoneRequired": "Enter your phone number.",
+            "phoneInvalid": "Enter a valid phone number with 7 to 15 digits.",
+            "interestsInvalid": "Choose only the interests shown here.",
+            "prayerTooLong": "Keep your prayer message to 5,000 characters or fewer.",
+            "storageError": "We couldn’t save your card. Please try again."
+        }
     },
     "metadata": {
       "title": "Bethany Miracle Center New York - Indonesian Christian Church in NYC",
