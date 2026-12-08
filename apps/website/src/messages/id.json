@@ -1,11 +1,11 @@
 {
     "welcome": {
-        "title": "Kartu Sambutan",
-        "openCard": "Buka kartu sambutan",
-        "treeHint": "Psst… bangunin aku, dong.",
-        "treeLit": "Pohon Natalnya sudah menyala.",
+        "title": "Selamat datang!",
+        "openCard": "Saya merasa diberkati",
+        "openEnvelope": "Ketuk untuk membuka amplop",
         "greeting": "Selamat Natal",
         "thanks": "Terima kasih sudah hadir hari ini. Kami senang Anda ada di sini.",
+        "blessing": "Kami merasa diberkati dengan kehadiran Anda hari ini.",
         "invite": "Jika Anda ingin mengenal iman Kristen lebih dalam atau bergabung dengan komunitas gereja kami, silakan isi kartu di bawah ini.",
         "name": "Nama",
         "phone": "Nomor telepon",

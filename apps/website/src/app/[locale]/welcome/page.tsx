@@ -1,6 +1,13 @@
+import WelcomeEnvelope from "./welcome-envelope";
 import WelcomeTree from "./welcome-tree";
 import styles from "./welcome.module.css";
+import { Kaushan_Script } from "next/font/google";
 import { getTranslations } from "next-intl/server";
+
+const kaushanScript = Kaushan_Script({
+  subsets: ["latin"],
+  weight: "400",
+});
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -23,13 +30,14 @@ export default async function WelcomePage({ params }: Props) {
 
   return (
     <main className={styles.page}>
+      <WelcomeEnvelope hint={t("openEnvelope")} />
       <section className={styles.hero} aria-labelledby="christmas-greeting">
         <div className={styles.invitation}>
           <div className={styles.copy}>
-            <h1 id="christmas-greeting">{t("greeting")}</h1>
+            <h1 id="christmas-greeting" tabIndex={-1}>{t("greeting")}</h1>
             <p>{t("thanks")}</p>
           </div>
-          <WelcomeTree hint={t("treeHint")} litLabel={t("treeLit")} />
+          <WelcomeTree />
           <a className={styles.open} href="#welcome-card">
             {t("openCard")} <span aria-hidden="true">↓</span>
           </a>
@@ -37,8 +45,8 @@ export default async function WelcomePage({ params }: Props) {
       </section>
       <section className={styles.card} aria-labelledby="welcome-card">
         <div className={styles.intro}>
-          <h2 id="welcome-card" tabIndex={-1}>{t("title")}</h2>
-          <p>{t("invite")}</p>
+          <h2 id="welcome-card" className={kaushanScript.className} tabIndex={-1}>{t("title")}</h2>
+          <p>{t("blessing")} {t("invite")}</p>
         </div>
         <form className={styles.form} aria-labelledby="welcome-card">
           <div className={styles.pair}>
