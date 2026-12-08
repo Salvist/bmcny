@@ -1,4 +1,23 @@
 {
+    "welcome": {
+        "title": "Welcome Card",
+        "openCard": "Open welcome card",
+        "treeHint": "Psst… wake me up",
+        "treeLit": "The Christmas tree is glowing.",
+        "greeting": "Merry Christmas",
+        "thanks": "Thank you for joining us today. We’re glad you’re here.",
+        "invite": "If you’d like to learn more about the Christian faith or connect with our church community, fill out the card below.",
+        "name": "Name",
+        "phone": "Phone",
+        "interests": "I’d like to learn more about",
+        "jesus": "What it means to follow Jesus",
+        "church": "Joining the church",
+        "youth": "Youth service",
+        "baptism": "Baptism",
+        "prayer": "How can we pray for you?",
+        "submit": "Submit",
+        "preview": "Preview only. Your answers stay on this page."
+    },
     "metadata": {
       "title": "Bethany Miracle Center New York - Indonesian Christian Church in NYC",
       "description": "Join Bethany Miracle Center (BMC NY), an Indonesian Christian church in New York City. Sunday services in Indonesian with English translation, kids ministry, youth programs, and online worship. Located in Rego Park, Queens.",

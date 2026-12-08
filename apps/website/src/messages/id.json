@@ -1,4 +1,23 @@
 {
+    "welcome": {
+        "title": "Kartu Sambutan",
+        "openCard": "Buka kartu sambutan",
+        "treeHint": "Psst… bangunin aku, dong.",
+        "treeLit": "Pohon Natalnya sudah menyala.",
+        "greeting": "Selamat Natal",
+        "thanks": "Terima kasih sudah hadir hari ini. Kami senang Anda ada di sini.",
+        "invite": "Jika Anda ingin mengenal iman Kristen lebih dalam atau bergabung dengan komunitas gereja kami, silakan isi kartu di bawah ini.",
+        "name": "Nama",
+        "phone": "Nomor telepon",
+        "interests": "Saya ingin tahu lebih banyak tentang",
+        "jesus": "Arti mengikut Yesus",
+        "church": "Bergabung dengan gereja",
+        "youth": "Ibadah pemuda",
+        "baptism": "Baptisan",
+        "prayer": "Apa yang bisa kami doakan untuk Anda?",
+        "submit": "Kirim",
+        "preview": "Hanya pratinjau. Jawaban Anda hanya ada di halaman ini."
+    },
     "metadata": {
         "title": "Bethany Miracle Center New York - Gereja Kristen Indonesia di NYC",
         "description": "Bergabunglah dengan Bethany Miracle Center (BMC NY), gereja Kristen Indonesia di New York City. Ibadah Minggu dalam bahasa Indonesia dengan terjemahan Inggris, pelayanan anak, program remaja, dan ibadah online. Berlokasi di Rego Park, Queens.",
