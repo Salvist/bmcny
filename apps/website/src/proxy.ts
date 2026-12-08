@@ -26,6 +26,7 @@ function getAdminRewritePath(pathname: string) {
     pathname === "/login" ||
     pathname === "/events" ||
     pathname === "/prayer-requests" ||
+    pathname === "/welcome-cards" ||
     pathname.startsWith("/events/")
   ) {
     return `/admin${pathname}`;

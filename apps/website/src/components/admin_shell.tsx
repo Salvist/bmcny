@@ -12,6 +12,7 @@ import {
   CalendarDaysIcon,
   ChatBubbleLeftRightIcon,
   HomeIcon,
+  IdentificationIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
 import Link from "next/link";
@@ -27,6 +28,7 @@ const navigation = [
     href: "/prayer-requests",
     icon: ChatBubbleLeftRightIcon,
   },
+  { name: "Welcome Cards", href: "/welcome-cards", icon: IdentificationIcon },
 ];
 
 function cleanPathname(pathname: string) {
